@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fundación de Excelencia en Salud - FES IPS SAS: atención integral en salud visual en Popayán, Cauca.">
+    <title>Fundación de Excelencia en Salud - FES IPS SAS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #e31e24;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --light-gray: #f5f5f5;
+            --dark: #212529;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-hover: 0 6px 18px rgba(0,0,0,0.12);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+            background-color: #fff;
+        }
+
+        header {
+            background: white;
+            padding: 0.8rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            height: 70px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 999;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+        }
+
+        .mobile-menu.active {
+            max-height: 400px;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            padding: 1rem 0;
+        }
+
+        .mobile-menu li {
+            border-bottom: 1px solid #eee;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 1rem 2rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .mobile-menu a:hover {
+            background: var(--light-gray);
+            color: var(--secondary);
+            padding-left: 2.2rem;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 51, 102, 0.8), rgba(0, 51, 102, 0.85));
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            padding: 2rem;
+            animation: fadeInUp 1s;
+            position: relative;
+            z-index: 3;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero .tagline {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            background: var(--secondary);
+            color: white;
+            padding: 0.9rem 2.8rem;
+            text-decoration: none;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            display: inline-block;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 12px rgba(227, 30, 36, 0.3);
+        }
+
+        .cta-button:hover {
+            background: #b81820;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(227, 30, 36, 0.45);
+        }
+
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            font-weight: 700;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+
+        #nosotros {
+            background: var(--light-gray);
+        }
+
+        .about-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            max-width: 900px;
+            margin: 0 auto 2rem;
+        }
+
+        .about-content h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text {
+            font-size: 0.95rem;
+            color: var(--gray);
+            text-align: justify;
+            line-height: 1.7;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.8rem;
+        }
+
+        .value-card {
+            background: white;
+            padding: 1.4rem;
+            border-radius: 12px;
+            text-align: left;
+            border: 1px solid #eaeaea;
+            transition: var(--transition);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+            border-color: var(--secondary);
+        }
+
+        .value-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .value-icon {
+            font-size: 1.8rem;
+            color: var(--primary);
+            min-width: 32px;
+            text-align: center;
+        }
+
+        .value-card:hover .value-icon {
+            color: var(--secondary);
+        }
+
+        .value-card h4 {
+            color: var(--primary);
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .value-card p {
+            color: var(--gray);
+            font-size: 0.88rem;
+            line-height: 1.6;
+            margin-bottom: 0.6rem;
+        }
+
+        .value-card strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .commitment-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 0.8rem;
+            display: inline-block;
+        }
+
+        #servicios {
+            background: white;
+        }
+
+        .services-carousel-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        .services-carousel {
+            overflow: hidden;
+        }
+
+        .services-track {
+            display: flex;
+            gap: 2rem;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card {
+            min-width: calc(33.333% - 1.35rem);
+            background: linear-gradient(135deg, var(--primary) 0%, #004d99 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.6s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,51,102,0.35);
+        }
+
+        .service-icon {
+            font-size: 2.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.35rem;
+        }
+
+        .service-card ul {
+            text-align: left;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin-top: 0.8rem;
+            padding-left: 1.2rem;
+            list-style: disc;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(227, 30, 36, 0.85);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .carousel-nav:hover {
+            background: var(--secondary);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev { left: 10px; }
+        .next { right: 10px; }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ccc;
+            border: none;
+            cursor: pointer;
+        }
+
+        .indicator.active {
+            background: var(--secondary);
+        }
+
+        /* ===== NUEVA SECCIÓN: ESTRUCTURA INSTITUCIONAL ===== */
+        #estructura-institucional {
+            background: var(--light-gray);
+        }
+
+        .structure-title {
+            font-size: 2.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            text-align: center;
+            position: relative;
+        }
+
+        .structure-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+
+        .structure-carousel-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 60px;
+        }
+
+        .structure-carousel {
+            overflow: hidden;
+        }
+
+        .structure-track {
+            display: flex;
+            gap: 2rem;
+            transition: transform 0.5s ease;
+        }
+
+        .structure-card {
+            min-width: calc(33.333% - 1.35rem);
+            background: white;
+            color: var(--dark);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            box-shadow: var(--shadow);
+            border: 1px solid #eee;
+        }
+
+        .structure-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary);
+        }
+
+        .structure-icon {
+            font-size: 2.6rem;
+            color: var(--secondary);
+            margin-bottom: 1.2rem;
+        }
+
+        .structure-card h3 {
+            margin-bottom: 0.8rem;
+            font-size: 1.35rem;
+            color: var(--primary);
+        }
+
+        .structure-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin: 0.5rem 0;
+        }
+
+        .structure-label {
+            font-size: 0.95rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #galeria {
+            background: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            padding: 1.2rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-overlay p {
+            color: #ddd;
+            font-size: 0.85rem;
+        }
+
+        #ubicacion {
+            background: var(--light-gray);
+        }
+
+        .location-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .location-info h3 {
+            color: var(--primary);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .location-detail {
+            margin-bottom: 1.4rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .location-detail i {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-top: 0.25rem;
+        }
+
+        .location-detail div strong {
+            color: var(--primary);
+            font-size: 1.05rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .location-detail div p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .map-container {
+            height: 320px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        #documentacion {
+            background: white;
+        }
+
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.4rem;
+            margin-top: 2rem;
+        }
+
+        .document-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.4rem 1.2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid #eee;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--secondary);
+        }
+
+        .doc-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(227, 30, 36, 0.1);
+            color: var(--secondary);
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .document-card h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin: 0.5rem 0 0.6rem;
+            font-weight: 600;
+        }
+
+        .document-card p {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .download-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .download-link:hover {
+            color: #b81820;
+            text-decoration: underline;
+        }
+
+        #contacto {
+            background: var(--primary);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        #contacto .section-title {
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .contact-card {
+            text-align: left;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .contact-card h3 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card ul {
+            list-style: none;
+            padding: 0;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item i {
+            margin-top: 0.2rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item .fa-whatsapp {
+            color: #25d366;
+        }
+
+        .contact-item .fa-phone-alt,
+        .contact-item .fa-map-marker-alt {
+            color: var(--secondary);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 4px 25px rgba(37, 211, 102, 0.7); }
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 1.5rem;
+        }
+
+        .footer-tagline {
+            color: var(--secondary);
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        footer p {
+            margin: 0.3rem 0;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 968px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .mobile-menu { display: block; }
+            .hero { margin-top: 80px; min-height: 70vh; }
+            .hero h1 { font-size: 2rem; }
+            .hero .tagline { font-size: 1.2rem; }
+            section { padding: 3rem 1.5rem; }
+            .location-content { grid-template-columns: 1fr; }
+            .map-container { height: 250px; }
+            .service-card { min-width: 100%; }
+            .services-carousel-container { padding: 0 20px; }
+            .carousel-nav { display: none; }
+            .documents-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+            .contact-grid { grid-template-columns: 1fr; }
+            .values-grid { grid-template-columns: 1fr; }
+            .structure-carousel-container { padding: 0 20px; }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 { font-size: 1.7rem; }
+            .section-title { font-size: 2rem; }
+            .values-grid, .gallery-grid, .structure-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <svg class="logo" viewBox="0 0 300 150">
+                <path d="M 60 40 Q 50 30, 70 20 Q 90 15, 85 35 Q 80 50, 60 45 Z" fill="#003366"/>
+                <path d="M 75 35 Q 85 30, 95 40 Q 100 50, 90 55 Q 80 60, 75 50 Z" fill="#e31e24"/>
+                <text x="50" y="85" font-size="32" font-weight="bold" fill="#e31e24">f</text>
+                <text x="70" y="85" font-size="32" font-weight="bold" fill="#003366">e</text>
+                <text x="90" y="85" font-size="32" font-weight="bold" fill="#e31e24">s</text>
+                <text x="45" y="105" font-size="14" fill="#003366">IPS SAS</text>
+                <text x="20" y="130" font-size="11" fill="#003366">FUNDACIÓN DE EXCELENCIA EN SALUD</text>
+            </svg>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#estructura-institucional">Estructura</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+                <li><a href="#documentacion">Documentación</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </nav>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#inicio" class="mobile-link">Inicio</a></li>
+            <li><a href="#nosotros" class="mobile-link">Nosotros</a></li>
+            <li><a href="#servicios" class="mobile-link">Servicios</a></li>
+            <li><a href="#estructura-institucional" class="mobile-link">Estructura</a></li>
+            <li><a href="#galeria" class="mobile-link">Galería</a></li>
+            <li><a href="#ubicacion" class="mobile-link">Ubicación</a></li>
+            <li><a href="#documentacion" class="mobile-link">Documentación</a></li>
+            <li><a href="#contacto" class="mobile-link">Contacto</a></li>
+        </ul>
+    </div>
+
+    <!-- WhatsApp flotante CORREGIDO -->
+    <a href="https://api.whatsapp.com/send?phone=573102052633" class="whatsapp-float" target="_blank" aria-label="Contactar por WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero">
+        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1600&q=80" alt="Clínica oftalmológica en Popayán" class="hero-bg-image" loading="lazy">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Fundación de Excelencia en Salud</h1>
+            <p class="tagline">¡Comprometidos con tu bienestar visual!</p>
+            <p>Institución prestadora de servicios de salud especializada en oftalmología y cuidado integral de la visión.</p>
+            <a href="https://api.whatsapp.com/send?phone=573102052633" target="_blank" class="cta-button" aria-label="Agendar cita por WhatsApp">AGENDA TU CITA</a>
+        </div>
+    </section>
+
+    <!-- Sección Nosotros -->
+    <section id="nosotros">
+        <h2 class="section-title">Quiénes Somos</h2>
+        <div class="about-content">
+            <h3>Nuestra Institución</h3>
+            <p class="about-text">
+                Somos una institución prestadora de servicios de salud especializada en oftalmología, creada en la ciudad de Popayán, que ofrece atención clínica con un equipo de profesionales con alta calidad humana, formación académica y proactividad en busca de brindar soluciones integrales para la salud visual de nuestros pacientes.
+            </p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-header">
+                    <div class="value-icon"><i class="fas fa-bullseye"></i></div>
+                    <h4>MISIÓN</h4>
+                </div>
+                <p>Somos una institución prestadora de servicios de salud, con un grupo de talento humano íntegros con sentido de pertenencia, enfocada en la atención centrada en el usuario, humanización y calidad de los servicios basados en el principio de la mejora continua.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-header">
+                    <div class="value-icon"><i class="fas fa-eye"></i></div>
+                    <h4>VISIÓN</h4>
+                </div>
+                <p>Ser líderes en la atención diferencial de servicios de salud humanizados y amigables con el entorno social y ambiental, en el territorio nacional, apoyados en herramientas tecnológicas disponibles para el sector que permitan una mayor eficacia para hacer diagnóstico y tratamiento de las enfermedades.</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-header">
+                    <div class="value-icon"><i class="fas fa-heart"></i></div>
+                    <h4>PRINCIPIOS Y VALORES</h4>
+                </div>
+                <p><strong>ÉTICA:</strong> Diferenciar lo bueno de lo malo y lo justo de lo injusto.</p>
+                <p><strong>CONFIDENCIALIDAD:</strong> Información del paciente solo accesible al personal autorizado.</p>
+                <p><strong>RESPONSABILIDAD:</strong> Cumplir obligaciones y cuidar decisiones en la atención.</p>
+                <p><strong>OPORTUNIDAD:</strong> Prestar servicios en el momento preciso que los requiere el paciente.</p>
+                <p><strong>EMPATÍA:</strong> Establecer buenas relaciones con equipo y pacientes.</p>
+                <div class="commitment-badge">¡Comprometidos con tu bienestar!</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Servicios -->
+    <section id="servicios">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="services-carousel-container">
+            <button class="carousel-nav prev" id="servicesPrev" aria-label="Anterior">‹</button>
+            <div class="services-carousel">
+                <div class="services-track" id="servicesTrack">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-eye"></i></div>
+                        <h3>Servicios de Oftalmología</h3>
+                        <ul>
+                            <li>Consulta Oftalmológica General.</li>
+                            <li>Consulta de Catarata.</li>
+                            <li>Consulta de Córnea.</li>
+                            <li>Consulta de Glaucoma.</li>
+                            <li>Consulta de Retina.</li>
+                            <li>Consulta de Oftalmología Pediátrica.</li>
+                            <li>Consulta de Oculoplastia.</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-glasses"></i></div>
+                        <h3>Servicio Óptico</h3>
+                        <ul>
+                            <li>Valoración de Optometría Integral.</li>
+                            <li>Valoración y Adaptación de Lentes de Contacto.</li>
+                            <li>Valoración y Adaptación de Prótesis Ocular.</li>
+                            <li>Valoración de Ortóptica.</li>
+                            <li>Adaptación de Lentes Oftálmicos.</li>
+                            <li>Valoración de Baja Visión.</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-user-md"></i></div>
+                        <h3>Procedimientos Quirúrgicos Oftalmológicos</h3>
+                        <ul>
+                            <li>Cirugía de Catarata.</li>
+                            <li>Cirugía de Retina y Vitreo.</li>
+                            <li>Cirugía de Párpados y Vías Lagrimales.</li>
+                            <li>Cirugía de Pterigión.</li>
+                            <li>Cirugía de Glaucoma.</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-microscope"></i></div>
+                        <h3>Exámenes Diagnósticos</h3>
+                        <ul>
+                            <li>Tomografía de Coherencia Óptica de Mácula y del Nervio Óptico.</li>
+                            <li>Campo Visual Computarizado.</li>
+                            <li>Paquimetría Corneal.</li>
+                            <li>Biometría Ocular.</li>
+                            <li>Topografía y Tomografía Corneal.</li>
+                            <li>Ecoografía Ocular.</li>
+                            <li>Recuento de Células Endoteliales.</li>
+                            <li>Fotografía del Segmento Anterior y Posterior.</li>
+                            <li>Angiotomografía.</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-store"></i></div>
+                        <h3>Óptica y Servicios Complementarios</h3>
+                        <ul>
+                            <li>Lentes y monturas oftálmicas.</li>
+                            <li>Gafas de sol con protección UV.</li>
+                            <li>Lubricantes oculares.</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-contact-lens"></i></div>
+                        <h3>Adaptación de Lentes de Contacto</h3>
+                        <ul>
+                            <li>Para queratoconos.</li>
+                            <li>Estéticos.</li>
+                            <li>Terapéuticos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-nav next" id="servicesNext" aria-label="Siguiente">›</button>
+        </div>
+        <div class="carousel-indicators" id="servicesIndicators"></div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: ESTRUCTURA INSTITUCIONAL -->
+    <section id="estructura-institucional">
+        <h2 class="structure-title">Estructura Institucional</h2>
+        <div class="structure-carousel-container">
+            <button class="carousel-nav prev" id="structurePrev" aria-label="Anterior">‹</button>
+            <div class="structure-carousel">
+                <div class="structure-track" id="structureTrack">
+                    <!-- Gerencia -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>Gerencia</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                    <!-- Imágenes -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>Imágenes</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                    <!-- SIAU -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>SIAU</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                    <!-- Coordinación Quirófano -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>Coordinación Quirófano</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                    <!-- Contabilidad -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>Contabilidad</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                    <!-- Talento Humano -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>Talento Humano</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                    <!-- Equipo PAD -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>Equipo PAD</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                    <!-- Ing. Sistemas -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>Ing. Sistemas</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                    <!-- Óptica -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>Óptica</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                    <!-- Programa de Cirugías -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>Programa de Cirugías</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                    <!-- Jurídica -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>Jurídica</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                    <!-- Director de Farmacia -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>Director de Farmacia</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                    <!-- Biomédicos -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>Biomédicos</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                    <!-- Facturación -->
+                    <div class="structure-card">
+                        <div class="structure-icon"><i class="fas fa-users"></i></div>
+                        <h3>Facturación</h3>
+                        <div class="structure-number">1</div>
+                        <div class="structure-label">Integrante</div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-nav next" id="structureNext" aria-label="Siguiente">›</button>
+        </div>
+        <div class="carousel-indicators" id="structureIndicators"></div>
+    </section>
+
+    <!-- Sección Galería -->
+    <section id="galeria">
+        <h2 class="section-title">Nuestra Galería</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80" alt="Sala de consulta oftalmológica" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Salas de Consulta</h4>
+                    <p>Espacios cómodos y privados</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1581594549595-35f6edc7b762?w=800&q=80" alt="Instalaciones modernas de clínica oftalmológica" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Instalaciones Modernas</h4>
+                    <p>Tecnología de última generación</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&q=80" alt="Recepción de la clínica" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Recepción</h4>
+                    <p>Atención cálida desde tu llegada</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80" alt="Área de exámenes oftalmológicos" loading="lazy">
+                <div class="gallery-overlay">
+                    <h4>Área de Exámenes</h4>
+                    <p>Equipamiento médico de vanguardia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Ubicación -->
+    <section id="ubicacion">
+        <h2 class="section-title">Ubicación</h2>
+        <div class="location-container">
+            <div class="location-content">
+                <div class="location-info">
+                    <h3>Encuéntranos</h3>
+                    <div class="location-detail">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <div>
+                            <strong>Dirección Principal</strong>
+                            <p>Cl. 10 Nte. #10-53, Comuna 1<br>Popayán, Cauca</p>
+                        </div>
+                    </div>
+                    <div class="location-detail">
+                        <i class="fas fa-clock" aria-hidden="true"></i>
+                        <div>
+                            <strong>Horario</strong>
+                            <p>Lunes a Viernes: 7:00 AM - 5:00 PM<br>Sábados: 8:00 AM - 1:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="location-detail">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <div>
+                            <strong>Teléfono</strong>
+                            <p>+57 310 205 2633<br>Atención personalizada</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.5449885847996!2d-76.60611492505442!3d2.4415989576341673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e300318e5104e45%3A0x4f0c7f6c5c3e7e6e!2sPopay%C3%A1n%2C%20Cauca!5e0!3m2!1ses!2sco!4v1234567890123!5m2!1ses!2sco" allowfullscreen loading="lazy" title="Ubicación en Popayán"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Documentación -->
+    <section id="documentacion">
+        <h2 class="section-title">Nuestra Documentación</h2>
+        <p style="text-align: center; color: var(--gray); font-size: 1.1rem; margin-bottom: 2.5rem;">
+            Documentación a 31 de Diciembre de 2024
+        </p>
+        <div class="documents-grid">
+            <div class="document-card">
+                <div class="doc-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                <h3>Estados Financieros</h3>
+                <p>Balance general y estado de resultados.</p>
+                <a href="#" class="download-link" onclick="alert('Descargando...'); return false;">
+                    <i class="fas fa-download"></i> PDF (2.1 MB)
+                </a>
+            </div>
+            <div class="document-card">
+                <div class="doc-icon"><i class="fas fa-receipt"></i></div>
+                <h3>Declaración de Renta</h3>
+                <p>Declaración tributaria anual DIAN.</p>
+                <a href="#" class="download-link" onclick="alert('Descargando...'); return false;">
+                    <i class="fas fa-download"></i> PDF (1.4 MB)
+                </a>
+            </div>
+            <div class="document-card">
+                <div class="doc-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Suficiencia Patrimonial</h3>
+                <p>Certificación de capacidad financiera.</p>
+                <a href="#" class="download-link" onclick="alert('Descargando...'); return false;">
+                    <i class="fas fa-download"></i> PDF (980 KB)
+                </a>
+            </div>
+            <div class="document-card">
+                <div class="doc-icon"><i class="fas fa-file-contract"></i></div>
+                <h3>Certificado de Existencia</h3>
+                <p>Documento legal de la fundación.</p>
+                <a href="#" class="download-link" onclick="alert('Descargando...'); return false;">
+                    <i class="fas fa-download"></i> PDF (750 KB)
+                </a>
+            </div>
+            <div class="document-card">
+                <div class="doc-icon"><i class="fas fa-stethoscope"></i></div>
+                <h3>Habilitación Sanitaria</h3>
+                <p>Certificado para servicios de salud.</p>
+                <a href="#" class="download-link" onclick="alert('Descargando...'); return false;">
+                    <i class="fas fa-download"></i> PDF (1.8 MB)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto">
+        <h2 class="section-title">Contáctanos</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>Fundación de Excelencia en Salud IPS SAS</h3>
+                <p style="font-size: 0.95rem; line-height: 1.6; color: #ddd;">
+                    Institución dedicada al cuidado integral de la salud visual, comprometida con la excelencia y la innovación en todos nuestros servicios.
+                </p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Horarios de Atención</h3>
+                <ul>
+                    <li><strong>Lunes a Viernes:</strong> 7:00 AM - 5:00 PM</li>
+                    <li><strong>Sábados:</strong> 8:00 AM - 1:00 PM</li>
+                    <li><strong>Domingos:</strong> Cerrado</li>
+                </ul>
+            </div>
+
+            <div class="contact-card">
+                <h3>Contacto</h3>
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span><strong>Teléfono:</strong> +57 310 205 2633</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span><strong>WhatsApp:</strong> +57 310 205 2633</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span><strong>Dirección:</strong> Cl. 10 Nte. #10-53, Comuna 1</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span><strong>Dirección:</strong> Terraplaza Centro Comercial, Local 210</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span><strong>Dirección:</strong> Cra. 12 #17 Norte -08, Comuna 1</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-tagline">¡Comprometidos con tu bienestar visual!</p>
+            <p>&copy; 2025 Fundación de Excelencia en Salud - FES IPS SAS</p>
+            <p>Todos los derechos reservados | Popayán, Cauca, Colombia</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            mobileMenuBtn.textContent = mobileMenu.classList.contains('active') ? '✕' : '☰';
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                mobileMenuBtn.textContent = '☰';
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Carrusel de Servicios
+        const servicesTrack = document.getElementById('servicesTrack');
+        const servicesPrev = document.getElementById('servicesPrev');
+        const servicesNext = document.getElementById('servicesNext');
+        const servicesIndicators = document.getElementById('servicesIndicators');
+        const serviceCards = servicesTrack.querySelectorAll('.service-card');
+        let currentServiceSlide = 0;
+
+        function updateServicesCarousel() {
+            const cardsPerView = window.innerWidth <= 968 ? 1 : 3;
+            const totalSlides = Math.ceil(serviceCards.length / cardsPerView);
+            const cardWidth = serviceCards[0].offsetWidth + 32;
+            const offset = currentServiceSlide * cardWidth * cardsPerView;
+            servicesTrack.style.transform = `translateX(-${offset}px)`;
+
+            servicesIndicators.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.classList.add('indicator');
+                if (i === currentServiceSlide) btn.classList.add('active');
+                btn.addEventListener('click', () => {
+                    currentServiceSlide = i;
+                    updateServicesCarousel();
+                });
+                servicesIndicators.appendChild(btn);
+            }
+        }
+
+        servicesNext.addEventListener('click', () => {
+            const cardsPerView = window.innerWidth <= 968 ? 1 : 3;
+            const totalSlides = Math.ceil(serviceCards.length / cardsPerView);
+            currentServiceSlide = (currentServiceSlide + 1) % totalSlides;
+            updateServicesCarousel();
+        });
+
+        servicesPrev.addEventListener('click', () => {
+            const cardsPerView = window.innerWidth <= 968 ? 1 : 3;
+            const totalSlides = Math.ceil(serviceCards.length / cardsPerView);
+            currentServiceSlide = (currentServiceSlide - 1 + totalSlides) % totalSlides;
+            updateServicesCarousel();
+        });
+
+        setInterval(() => {
+            const cardsPerView = window.innerWidth <= 968 ? 1 : 3;
+            const totalSlides = Math.ceil(serviceCards.length / cardsPerView);
+            currentServiceSlide = (currentServiceSlide + 1) % totalSlides;
+            updateServicesCarousel();
+        }, 5000);
+
+        window.addEventListener('resize', updateServicesCarousel);
+        document.addEventListener('DOMContentLoaded', updateServicesCarousel);
+
+        // Carrusel de Estructura Institucional
+        const structureTrack = document.getElementById('structureTrack');
+        const structurePrev = document.getElementById('structurePrev');
+        const structureNext = document.getElementById('structureNext');
+        const structureIndicators = document.getElementById('structureIndicators');
+        const structureCards = structureTrack.querySelectorAll('.structure-card');
+        let currentStructureSlide = 0;
+
+        function updateStructureCarousel() {
+            const cardsPerView = window.innerWidth <= 968 ? 1 : 3;
+            const totalSlides = Math.ceil(structureCards.length / cardsPerView);
+            const cardWidth = structureCards[0].offsetWidth + 32;
+            const offset = currentStructureSlide * cardWidth * cardsPerView;
+            structureTrack.style.transform = `translateX(-${offset}px)`;
+
+            structureIndicators.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const btn = document.createElement('button');
+                btn.classList.add('indicator');
+                if (i === currentStructureSlide) btn.classList.add('active');
+                btn.addEventListener('click', () => {
+                    currentStructureSlide = i;
+                    updateStructureCarousel();
+                });
+                structureIndicators.appendChild(btn);
+            }
+        }
+
+        structureNext.addEventListener('click', () => {
+            const cardsPerView = window.innerWidth <= 968 ? 1 : 3;
+            const totalSlides = Math.ceil(structureCards.length / cardsPerView);
+            currentStructureSlide = (currentStructureSlide + 1) % totalSlides;
+            updateStructureCarousel();
+        });
+
+        structurePrev.addEventListener('click', () => {
+            const cardsPerView = window.innerWidth <= 968 ? 1 : 3;
+            const totalSlides = Math.ceil(structureCards.length / cardsPerView);
+            currentStructureSlide = (currentStructureSlide - 1 + totalSlides) % totalSlides;
+            updateStructureCarousel();
+        });
+
+        setInterval(() => {
+            const cardsPerView = window.innerWidth <= 968 ? 1 : 3;
+            const totalSlides = Math.ceil(structureCards.length / cardsPerView);
+            currentStructureSlide = (currentStructureSlide + 1) % totalSlides;
+            updateStructureCarousel();
+        }, 5000);
+
+        window.addEventListener('resize', updateStructureCarousel);
+        document.addEventListener('DOMContentLoaded', updateStructureCarousel);
+    </script>
+</body>
+</html>
